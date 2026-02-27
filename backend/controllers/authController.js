@@ -5,23 +5,13 @@ class AuthController {
   // Register a new family
   static async register(req, res, next) {
     try {
-      // Validate input
+      // Validate input from express-validator
       const errors = validationResult(req);
       if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
+        return res.status(400).json({ error: errors.array()[0].msg });
       }
 
       const { family_name, email, password, members } = req.body;
-
-      // Validate required fields
-      if (!family_name || !email || !password || !members) {
-        return res.status(400).json({ error: 'All fields are required' });
-      }
-
-      // Validate members is a number
-      if (isNaN(members) || members < 1) {
-        return res.status(400).json({ error: 'Members must be a positive number' });
-      }
 
       const result = await AuthService.register({
         family_name,
@@ -45,12 +35,13 @@ class AuthController {
   // Login
   static async login(req, res, next) {
     try {
-      const { email, password } = req.body;
-
-      // Validate required fields
-      if (!email || !password) {
-        return res.status(400).json({ error: 'Email and password are required' });
+      // Validate input from express-validator
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ error: errors.array()[0].msg });
       }
+
+      const { email, password } = req.body;
 
       const result = await AuthService.login(email, password);
 
@@ -78,6 +69,25 @@ class AuthController {
 
       res.status(200).json({ family });
     } catch (error) {
+      next(error);
+    }
+  }
+  // Reset password
+  static async resetPassword(req, res, next) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ error: errors.array()[0].msg });
+      }
+
+      const { email, newPassword } = req.body;
+      const result = await AuthService.resetPassword(email, newPassword);
+
+      res.status(200).json(result);
+    } catch (error) {
+      if (error.message === 'No account found with this email.') {
+        return res.status(404).json({ error: error.message });
+      }
       next(error);
     }
   }

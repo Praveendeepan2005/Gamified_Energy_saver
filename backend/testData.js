@@ -17,6 +17,7 @@ async function createTestData() {
       { name: 'Davis Home', email: 'davis@example.com', members: 6, score: 720, level: 9 }
     ];
 
+    const familyIds = [];
     console.log('Creating families...');
     for (const family of families) {
       await new Promise((resolve, reject) => {
@@ -24,17 +25,19 @@ async function createTestData() {
           `INSERT INTO families (family_name, email, password, members, total_score, level) 
            VALUES (?, ?, ?, ?, ?, ?)`,
           [family.name, family.email, hashedPassword, family.members, family.score, family.level],
-          function(err) {
+          function (err) {
             if (err) {
               console.log(`  ❌ ${family.name}: ${err.message}`);
               reject(err);
             } else {
-              console.log(`  ✅ ${family.name} (ID: ${this.lastID})`);
-              
+              const newId = this.lastID;
+              familyIds.push(newId);
+              console.log(`  ✅ ${family.name} (ID: ${newId})`);
+
               // Initialize streak for each family
               db.run(
                 `INSERT INTO streaks (family_id, current_streak, longest_streak) VALUES (?, ?, ?)`,
-                [this.lastID, Math.floor(Math.random() * 15), Math.floor(Math.random() * 30) + 5],
+                [newId, Math.floor(Math.random() * 15), Math.floor(Math.random() * 30) + 5],
                 (err) => {
                   if (err) console.log(`    ⚠️  Streak error: ${err.message}`);
                 }
@@ -81,9 +84,9 @@ async function createTestData() {
         db.run(
           `INSERT INTO challenges (title, description, target_units, reward_points, start_date, end_date) 
            VALUES (?, ?, ?, ?, ?, ?)`,
-          [challenge.title, challenge.description, challenge.target_units, challenge.reward_points, 
-           challenge.start_date, challenge.end_date],
-          function(err) {
+          [challenge.title, challenge.description, challenge.target_units, challenge.reward_points,
+          challenge.start_date, challenge.end_date],
+          function (err) {
             if (err) {
               console.log(`  ❌ ${challenge.title}: ${err.message}`);
               reject(err);
@@ -108,13 +111,14 @@ async function createTestData() {
       { date: '2026-02-12', units: 11.5, score: 30 }
     ];
 
+    const smithId = familyIds[0];
     for (const log of energyData) {
       await new Promise((resolve, reject) => {
         db.run(
           `INSERT INTO energy_logs (family_id, date, units_consumed, calculated_score) 
-           VALUES (1, ?, ?, ?)`,
-          [log.date, log.units, log.score],
-          function(err) {
+           VALUES (?, ?, ?, ?)`,
+          [smithId, log.date, log.units, log.score],
+          function (err) {
             if (err) {
               console.log(`  ❌ ${log.date}: ${err.message}`);
               reject(err);
@@ -130,10 +134,10 @@ async function createTestData() {
     // Create sample achievements
     console.log('\nCreating sample achievements...');
     const achievements = [
-      { family_id: 1, name: 'First Log', description: 'Logged your first energy entry' },
-      { family_id: 1, name: '7-Day Streak', description: 'Maintained savings for 7 days' },
-      { family_id: 3, name: '14-Day Streak', description: 'Maintained savings for 14 days' },
-      { family_id: 5, name: '30-Day Streak', description: 'Maintained savings for 30 days - Amazing!' }
+      { family_id: familyIds[0], name: 'First Log', description: 'Logged your first energy entry' },
+      { family_id: familyIds[0], name: '7-Day Streak', description: 'Maintained savings for 7 days' },
+      { family_id: familyIds[2], name: '14-Day Streak', description: 'Maintained savings for 14 days' },
+      { family_id: familyIds[4], name: '30-Day Streak', description: 'Maintained savings for 30 days - Amazing!' }
     ];
 
     for (const achievement of achievements) {
@@ -142,7 +146,7 @@ async function createTestData() {
           `INSERT INTO achievements (family_id, badge_name, badge_description) 
            VALUES (?, ?, ?)`,
           [achievement.family_id, achievement.name, achievement.description],
-          function(err) {
+          function (err) {
             if (err) {
               console.log(`  ❌ ${achievement.name}: ${err.message}`);
               reject(err);

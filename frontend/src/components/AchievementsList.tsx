@@ -6,24 +6,23 @@ interface AchievementsListProps {
 }
 
 const AchievementsList: React.FC<AchievementsListProps> = ({ achievements }) => {
-  const getBadgeEmoji = (badgeName: string): string => {
+  const getBadgeIcon = (badgeName: string) => {
     if (badgeName.includes('Streak')) return '🔥';
     if (badgeName.includes('Challenge')) return '🎯';
     if (badgeName.includes('Level')) return '⬆️';
     if (badgeName.includes('First')) return '🌱';
-    if (badgeName.includes('Champion')) return '🏆';
-    return '🏅';
+    return '🏆';
   };
 
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">🏅 Recent Achievements</h3>
+        <h3 className="card-title">🏆 Recent Achievements</h3>
       </div>
       <div className="card-body">
         {achievements.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-secondary)' }}>
-            <p>Start logging energy to earn achievements! 🌟</p>
+            <p>Start logging energy to earn achievements!</p>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxHeight: '400px', overflowY: 'auto' }}>
@@ -41,8 +40,8 @@ const AchievementsList: React.FC<AchievementsListProps> = ({ achievements }) => 
                   border: '2px solid var(--primary-green)',
                 }}
               >
-                <div style={{ fontSize: '32px' }}>
-                  {getBadgeEmoji(achievement.badge_name)}
+                <div style={{ fontSize: '24px' }}>
+                  {getBadgeIcon(achievement.badge_name)}
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 600, color: 'var(--primary-green)' }}>

@@ -41,12 +41,12 @@ class ScoringService {
 
         // Update streak
         const streakResult = await this.updateStreak(familyId, date, true);
-        
+
         // Bonus for 7-day streak
         if (streakResult.current_streak >= 7 && streakResult.current_streak % 7 === 0) {
           streakBonus = 50;
           score += streakBonus;
-          
+
           achievements.push({
             name: `${streakResult.current_streak}-Day Streak`,
             description: `Maintained energy savings for ${streakResult.current_streak} consecutive days!`
@@ -55,7 +55,7 @@ class ScoringService {
       } else {
         // Energy increased
         score -= 5;
-        
+
         // Reset streak only if significantly higher
         if (percentageChange > 5) {
           await this.updateStreak(familyId, date, false);
@@ -68,7 +68,14 @@ class ScoringService {
     }
 
     // Check for challenge completions
-    const challengeRewards = await this.checkChallenges(familyId, unitsConsumed);
+    const currentStreak = await StreakModel.get(familyId);
+    const challengeRewards = await this.checkChallenges(
+      familyId,
+      unitsConsumed,
+      previousLog ? previousLog.units_consumed : null,
+      percentageChange,
+      currentStreak ? currentStreak.current_streak : 0
+    );
     score += challengeRewards.totalRewards;
     achievements.push(...challengeRewards.achievements);
 
@@ -98,7 +105,7 @@ class ScoringService {
   // Update streak logic
   static async updateStreak(familyId, currentDate, savedEnergy) {
     let streak = await StreakModel.get(familyId);
-    
+
     if (!streak) {
       await StreakModel.initialize(familyId);
       streak = await StreakModel.get(familyId);
@@ -106,7 +113,7 @@ class ScoringService {
 
     const lastDate = streak.last_entry_date;
     const current = new Date(currentDate);
-    
+
     if (savedEnergy) {
       if (lastDate) {
         const last = new Date(lastDate);
@@ -147,7 +154,7 @@ class ScoringService {
   }
 
   // Check challenge completions
-  static async checkChallenges(familyId, unitsConsumed) {
+  static async checkChallenges(familyId, unitsConsumed, previousUnits, percentageChange, currentStreak) {
     const activeChallenges = await ChallengeModel.getActive();
     let totalRewards = 0;
     const achievements = [];
@@ -155,12 +162,37 @@ class ScoringService {
     for (const challenge of activeChallenges) {
       // Check if already completed
       const alreadyCompleted = await ChallengeModel.checkCompletion(challenge.id, familyId);
-      
-      if (!alreadyCompleted && unitsConsumed <= challenge.target_units) {
+      if (alreadyCompleted) continue;
+
+      let isCompleted = false;
+
+      switch (challenge.category) {
+        case 'threshold':
+          isCompleted = unitsConsumed <= challenge.target_units;
+          break;
+        case 'improvement':
+          isCompleted = previousUnits !== null && unitsConsumed < previousUnits;
+          break;
+        case 'percentage':
+          isCompleted = percentageChange <= -(challenge.target_units);
+          break;
+        case 'streak':
+          isCompleted = currentStreak >= challenge.target_units;
+          break;
+        case 'rank':
+          // For rank challenge, we check if user is in top X of weekly leaderboard
+          const topFamilies = await FamilyModel.getLeaderboardByTimeframe('weekly', challenge.target_units);
+          isCompleted = topFamilies.some(f => f.id === familyId);
+          break;
+        default:
+          isCompleted = unitsConsumed <= challenge.target_units;
+      }
+
+      if (isCompleted) {
         // Challenge completed!
         await ChallengeModel.markCompleted(challenge.id, familyId);
         totalRewards += challenge.reward_points;
-        
+
         achievements.push({
           name: challenge.title,
           description: `Completed challenge: ${challenge.description}`

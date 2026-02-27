@@ -11,7 +11,7 @@ class AuthService {
     // Check if family already exists
     const existingFamily = await FamilyModel.findByEmail(email);
     if (existingFamily) {
-      throw new Error('Email already registered');
+      throw new Error('Email already registered. Please login.');
     }
 
     // Hash password
@@ -48,13 +48,13 @@ class AuthService {
     // Find family
     const family = await FamilyModel.findByEmail(email);
     if (!family) {
-      throw new Error('Invalid credentials');
+      throw new Error('No account found with this email.');
     }
 
     // Verify password
     const isPasswordValid = await bcrypt.compare(password, family.password);
     if (!isPasswordValid) {
-      throw new Error('Invalid credentials');
+      throw new Error('Invalid email or password.');
     }
 
     // Generate JWT token
@@ -95,6 +95,20 @@ class AuthService {
     } catch (error) {
       throw new Error('Invalid token');
     }
+  }
+  // Reset Password
+  static async resetPassword(email, newPassword) {
+    const family = await FamilyModel.findByEmail(email);
+    if (!family) {
+      throw new Error('No account found with this email.');
+    }
+
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+    await FamilyModel.updatePassword(email, hashedPassword);
+
+    return { success: true, message: 'Password has been reset successfully.' };
   }
 }
 

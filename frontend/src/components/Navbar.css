@@ -19,6 +19,14 @@
   font-weight: 700;
   color: var(--primary-green);
   text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
 }
 
 .navbar-menu {

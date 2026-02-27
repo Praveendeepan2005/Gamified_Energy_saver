@@ -4,9 +4,10 @@ interface EnergyScoreCardProps {
   score: number;
   level: number;
   position: number | string;
+  todayScore?: number;
 }
 
-const EnergyScoreCard: React.FC<EnergyScoreCardProps> = ({ score, level, position }) => {
+const EnergyScoreCard: React.FC<EnergyScoreCardProps> = ({ score, level, position, todayScore }) => {
   const getLevelName = (level: number): string => {
     const levels: { [key: number]: string } = {
       1: 'Beginner',
@@ -36,13 +37,45 @@ const EnergyScoreCard: React.FC<EnergyScoreCardProps> = ({ score, level, positio
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">⚡ Energy Score</h3>
+        <h3 className="card-title">
+          <svg className="card-icon-svg" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          Energy Score
+        </h3>
         <span className="badge badge-success">Level {level}</span>
       </div>
       <div className="card-body">
-        <div className="stat-value">{score}</div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px' }}>
+          <div className="stat-value">{score.toLocaleString()}</div>
+          {todayScore !== undefined && todayScore !== 0 && (
+            <div
+              className="trend-indicator"
+              style={{
+                fontSize: '18px',
+                fontWeight: 'bold',
+                color: todayScore > 0 ? 'var(--primary-green)' : 'var(--danger)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              {todayScore > 0 ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              )}
+              {todayScore > 0 ? `+${todayScore}` : todayScore}
+              <span style={{ fontSize: '12px', fontWeight: 'normal', color: 'var(--text-secondary)', marginLeft: '4px' }}>today</span>
+            </div>
+          )}
+        </div>
         <div className="stat-label">{getLevelName(level)}</div>
-        
+
         {level < 10 && (
           <>
             <div className="progress-bar">
@@ -53,7 +86,7 @@ const EnergyScoreCard: React.FC<EnergyScoreCardProps> = ({ score, level, positio
             </p>
           </>
         )}
-        
+
         <p style={{ marginTop: '12px', fontSize: '14px' }}>
           🏆 Rank: <strong>{position}</strong>
         </p>

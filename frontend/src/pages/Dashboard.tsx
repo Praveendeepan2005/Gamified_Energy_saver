@@ -10,6 +10,7 @@ import Leaderboard from '../components/Leaderboard';
 import ChallengesSection from '../components/ChallengesSection';
 import AchievementsList from '../components/AchievementsList';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import './Dashboard.css';
 
 const Dashboard: React.FC = () => {
@@ -37,7 +38,7 @@ const Dashboard: React.FC = () => {
   const handleEnergyLogged = (message: string) => {
     setMotivationalMessage(message);
     fetchDashboard(); // Refresh dashboard data
-    
+
     // Clear message after 5 seconds
     setTimeout(() => {
       setMotivationalMessage('');
@@ -88,6 +89,11 @@ const Dashboard: React.FC = () => {
               score={summary.family.total_score}
               level={summary.family.level}
               position={summary.family.leaderboard_position}
+              todayScore={summary.recentLogs.find(log => {
+                const logDate = new Date(log.date).toISOString().split('T')[0];
+                const today = new Date().toISOString().split('T')[0];
+                return logDate === today;
+              })?.calculated_score}
             />
             <StreakTracker streak={summary.streak} />
             <div className="card stat-card">
@@ -114,6 +120,7 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 };

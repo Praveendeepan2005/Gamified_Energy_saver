@@ -73,7 +73,7 @@ const Leaderboard: React.FC = () => {
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '18px', fontWeight: 'bold', color: 'var(--primary-green)' }}>
-                    {entry.total_score}
+                    {(entry?.total_score ?? 0).toLocaleString()}
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>points</div>
                 </div>

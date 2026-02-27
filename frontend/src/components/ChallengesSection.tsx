@@ -69,7 +69,18 @@ const ChallengesSection: React.FC = () => {
                   <div>
                     <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Target: </span>
                     <strong style={{ color: 'var(--primary-green)' }}>
-                      ≤ {challenge.target_units} kWh
+                      {challenge.category === 'rank'
+                        ? `Top ${challenge.target_units}`
+                        : challenge.category === 'percentage'
+                          ? `${challenge.target_units}% red.`
+                          : challenge.category === 'threshold'
+                            ? `≤ ${challenge.target_units} kWh`
+                            : challenge.category === 'streak'
+                              ? `${challenge.target_units} d.`
+                              : challenge.category === 'improvement'
+                                ? 'Less usage'
+                                : `${challenge.target_units} units`
+                      }
                     </strong>
                   </div>
                   <div>

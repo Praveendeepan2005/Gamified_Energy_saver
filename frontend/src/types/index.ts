@@ -44,6 +44,7 @@ export interface Challenge {
   id: number;
   title: string;
   description: string;
+  category?: string;
   target_units: number;
   reward_points: number;
   start_date: string;

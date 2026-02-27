@@ -22,6 +22,11 @@ export const authService = {
     return response.data;
   },
 
+  resetPassword: async (email: string, newPassword: string) => {
+    const response = await api.post('/auth/reset-password', { email, newPassword });
+    return response.data;
+  },
+
   logout: () => {
     localStorage.removeItem('token');
     localStorage.removeItem('family');
@@ -51,8 +56,8 @@ export const dashboardService = {
     return response.data;
   },
 
-  getLeaderboard: async (limit = 10) => {
-    const response = await api.get(`/dashboard/leaderboard?limit=${limit}`);
+  getLeaderboard: async (limit = 10, timeframe = 'overall') => {
+    const response = await api.get(`/dashboard/leaderboard?limit=${limit}&timeframe=${timeframe}`);
     return response.data;
   },
 

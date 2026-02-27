@@ -12,6 +12,32 @@
   font-size: 36px;
   color: var(--primary-green);
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.welcome-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-icon-svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-green);
+}
+
+.streak-icon-svg {
+  width: 20px;
+  height: 20px;
 }
 
 .dashboard-header p {

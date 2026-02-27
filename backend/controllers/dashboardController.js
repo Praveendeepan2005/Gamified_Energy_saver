@@ -8,12 +8,14 @@ class DashboardController {
   static async getLeaderboard(req, res, next) {
     try {
       const limit = parseInt(req.query.limit) || 10;
-      const families = await FamilyModel.getTopFamilies(limit);
+      const timeframe = req.query.timeframe || 'overall';
+      const families = await FamilyModel.getLeaderboardByTimeframe(timeframe, limit);
 
       // Add rank to each family
       const leaderboard = families.map((family, index) => ({
         rank: index + 1,
-        ...family
+        ...family,
+        total_score: family.total_score || 0
       }));
 
       res.status(200).json({ leaderboard });
@@ -62,6 +64,9 @@ class DashboardController {
 
       // Get family info
       const family = await FamilyModel.findById(familyId);
+      if (!family) {
+        return res.status(404).json({ error: 'Family not found' });
+      }
 
       // Get streak
       let streak = await StreakModel.get(familyId);

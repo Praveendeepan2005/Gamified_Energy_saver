@@ -3,7 +3,11 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
 import Dashboard from './pages/Dashboard';
+import LeaderboardPage from './pages/LeaderboardPage';
+import ChallengesPage from './pages/ChallengesPage';
+import LandingPage from './pages/LandingPage';
 
 const PrivateRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
   const { isAuthenticated } = useAuth();
@@ -20,7 +24,7 @@ const App: React.FC = () => {
     <Router>
       <AuthProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/dashboard" />} />
+          <Route path="/" element={<LandingPage />} />
           <Route
             path="/login"
             element={
@@ -38,6 +42,14 @@ const App: React.FC = () => {
             }
           />
           <Route
+            path="/forgot-password"
+            element={
+              <PublicRoute>
+                <ForgotPassword />
+              </PublicRoute>
+            }
+          />
+          <Route
             path="/dashboard"
             element={
               <PrivateRoute>
@@ -45,9 +57,22 @@ const App: React.FC = () => {
               </PrivateRoute>
             }
           />
-          {/* Redirect /leaderboard and /challenges to dashboard for now */}
-          <Route path="/leaderboard" element={<Navigate to="/dashboard" />} />
-          <Route path="/challenges" element={<Navigate to="/dashboard" />} />
+          <Route
+            path="/leaderboard"
+            element={
+              <PrivateRoute>
+                <LeaderboardPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/challenges"
+            element={
+              <PrivateRoute>
+                <ChallengesPage />
+              </PrivateRoute>
+            }
+          />
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
       </AuthProvider>
