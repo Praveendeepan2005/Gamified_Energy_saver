@@ -132,7 +132,7 @@ const ForgotPassword: React.FC = () => {
                     </div>
 
                     {generalError && <div className="alert alert-error">{generalError}</div>}
-                    {successMsg && <div className="alert alert-success"><span>✅</span> {successMsg}</div>}
+                    {successMsg && <div className="alert alert-success">{successMsg}</div>}
 
                     <form onSubmit={handleSubmit} noValidate>
                         <div className="form-group">

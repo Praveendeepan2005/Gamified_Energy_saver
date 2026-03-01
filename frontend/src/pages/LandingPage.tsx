@@ -21,7 +21,7 @@ const LandingPage: React.FC = () => {
 
             <main className="hero-section">
                 <div className="hero-badge">
-                    🌿 Save energy, save the planet
+                    Save energy, save the planet
                 </div>
 
                 <h1 className="hero-title">

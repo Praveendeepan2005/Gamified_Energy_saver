@@ -17,7 +17,7 @@ const Navbar: React.FC = () => {
       <div className="container">
         <div className="navbar-content">
           <Link to="/" className="navbar-brand">
-            🌿 Energy Saver
+            Energy Saver
           </Link>
 
           <div className="navbar-menu">

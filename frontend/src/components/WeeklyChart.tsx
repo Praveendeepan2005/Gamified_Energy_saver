@@ -17,7 +17,7 @@ const WeeklyChart: React.FC<WeeklyChartProps> = ({ logs }) => {
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">📈 Weekly Energy Trend</h3>
+        <h3 className="card-title">Weekly Energy Trend</h3>
       </div>
       <div className="card-body">
         {chartData.length === 0 ? (
@@ -30,26 +30,26 @@ const WeeklyChart: React.FC<WeeklyChartProps> = ({ logs }) => {
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis dataKey="date" stroke="#6b7280" />
               <YAxis stroke="#6b7280" />
-              <Tooltip 
-                contentStyle={{ 
-                  background: 'white', 
+              <Tooltip
+                contentStyle={{
+                  background: 'white',
                   border: '1px solid #d1fae5',
-                  borderRadius: '8px' 
+                  borderRadius: '8px'
                 }}
               />
               <Legend />
-              <Line 
-                type="monotone" 
-                dataKey="units" 
-                stroke="#10b981" 
+              <Line
+                type="monotone"
+                dataKey="units"
+                stroke="#10b981"
                 strokeWidth={3}
                 name="Units (kWh)"
                 dot={{ fill: '#10b981', r: 5 }}
               />
-              <Line 
-                type="monotone" 
-                dataKey="score" 
-                stroke="#3b82f6" 
+              <Line
+                type="monotone"
+                dataKey="score"
+                stroke="#3b82f6"
                 strokeWidth={2}
                 name="Score"
                 dot={{ fill: '#3b82f6', r: 4 }}

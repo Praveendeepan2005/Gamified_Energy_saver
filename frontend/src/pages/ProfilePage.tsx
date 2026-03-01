@@ -127,7 +127,7 @@ const ProfilePage: React.FC = () => {
                         {/* Section 2: Performance Summary Pills */}
                         <div className="stats-row">
                             <div className="stat-pill">
-                                <div className="stat-icon">🏆</div>
+                                <div className="stat-icon">Total</div>
                                 <div className="stat-info">
                                     <span className="stat-val">{data.profile.total_score.toLocaleString()}</span>
                                     <span className="stat-lab">Total Points</span>
@@ -141,14 +141,14 @@ const ProfilePage: React.FC = () => {
                                 </div>
                             </div>
                             <div className="stat-pill">
-                                <div className="stat-icon">🔥</div>
+                                <div className="stat-icon">Strk</div>
                                 <div className="stat-info">
                                     <span className="stat-val">{data.stats.current_streak} days</span>
                                     <span className="stat-lab">Current Streak</span>
                                 </div>
                             </div>
                             <div className="stat-pill">
-                                <div className="stat-icon">🏅</div>
+                                <div className="stat-icon">Rank</div>
                                 <div className="stat-info">
                                     <span className="stat-val">#{data.profile.leaderboard_position}</span>
                                     <span className="stat-lab">Global Rank</span>

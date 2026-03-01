@@ -22,16 +22,16 @@ const Leaderboard: React.FC = () => {
   }, []);
 
   const getMedalEmoji = (rank: number): string => {
-    if (rank === 1) return '🥇';
-    if (rank === 2) return '🥈';
-    if (rank === 3) return '🥉';
+    if (rank === 1) return '1st';
+    if (rank === 2) return '2nd';
+    if (rank === 3) return '3rd';
     return `#${rank}`;
   };
 
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">🏆 Top Families</h3>
+        <h3 className="card-title">Top Families</h3>
       </div>
       <div className="card-body">
         {loading ? (

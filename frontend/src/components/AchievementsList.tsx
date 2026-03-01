@@ -11,13 +11,13 @@ interface AchievementsListProps {
  * Uses inline SVGs instead of emojis for consistent cross-platform rendering.
  */
 const getBadgeContent = (badgeName: string): string => {
-  if (badgeName.toLowerCase().includes('streak')) return '🔥';
-  if (badgeName.toLowerCase().includes('saver')) return '⚡';
+  if (badgeName.toLowerCase().includes('streak')) return 'St';
+  if (badgeName.toLowerCase().includes('saver')) return 'Sv';
   if (badgeName.toLowerCase().includes('level')) return '↑';
-  if (badgeName.toLowerCase().includes('first')) return '★';
-  if (badgeName.toLowerCase().includes('hero')) return '◆';
-  if (badgeName.toLowerCase().includes('week')) return '☆';
-  return '✓';
+  if (badgeName.toLowerCase().includes('first')) return '1';
+  if (badgeName.toLowerCase().includes('month')) return 'M';
+  if (badgeName.toLowerCase().includes('week')) return 'W';
+  return 'A';
 };
 
 const AchievementsList: React.FC<AchievementsListProps> = ({ achievements }) => {

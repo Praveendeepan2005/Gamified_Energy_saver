@@ -31,7 +31,7 @@ const ChallengesSection: React.FC = () => {
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">🎯 Active Challenges</h3>
+        <h3 className="card-title">Active Challenges</h3>
       </div>
       <div className="card-body">
         {loading ? (

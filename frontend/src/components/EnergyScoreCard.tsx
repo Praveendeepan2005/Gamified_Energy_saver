@@ -88,7 +88,7 @@ const EnergyScoreCard: React.FC<EnergyScoreCardProps> = ({ score, level, positio
         )}
 
         <p style={{ marginTop: '12px', fontSize: '14px' }}>
-          🏆 Rank: <strong>{position}</strong>
+          Rank: <strong>{position}</strong>
         </p>
       </div>
     </div>

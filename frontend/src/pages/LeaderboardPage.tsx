@@ -32,9 +32,9 @@ const LeaderboardPage: React.FC = () => {
     );
 
     const getRankBadge = (rank: number) => {
-        if (rank === 1) return <span className="rank-badge rank-1">🥇</span>;
-        if (rank === 2) return <span className="rank-badge rank-2">🥈</span>;
-        if (rank === 3) return <span className="rank-badge rank-3">🥉</span>;
+        if (rank === 1) return <span className="rank-badge rank-1">1st</span>;
+        if (rank === 2) return <span className="rank-badge rank-2">2nd</span>;
+        if (rank === 3) return <span className="rank-badge rank-3">3rd</span>;
         return <span className="rank-badge rank-other">{rank}</span>;
     };
 
@@ -52,7 +52,7 @@ const LeaderboardPage: React.FC = () => {
                 <div className="container">
                     <div className="leaderboard-header">
                         <div className="header-content">
-                            <h1>Community Leaderboard 🏆</h1>
+                            <h1>Community Leaderboard</h1>
                             <p>See who's leading the way in energy conservation!</p>
                         </div>
                         <div className="leaderboard-actions">

@@ -86,8 +86,8 @@ const Dashboard: React.FC = () => {
       <div className="dashboard-container">
         <div className="container">
           <div className="dashboard-header fade-in">
-            <h1>Welcome back, {family?.family_name}! 🌿</h1>
-            <p>Let's make today count for the planet!</p>
+            <h1>Welcome back, {family?.family_name}</h1>
+            <p>Dashboard Overview</p>
           </div>
 
           {/* General energy-log motivational message banner */}

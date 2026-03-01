@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
                 <div className="footer-content">
                     <div className="footer-brand">
                         <Link to="/" className="footer-logo">
-                            🌿 <span>Energy Saver</span>
+                            <span>Energy Saver</span>
                         </Link>
                         <p className="footer-tagline">
                             Saving energy, rewarding habits, building a greener future.

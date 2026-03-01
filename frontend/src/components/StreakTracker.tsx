@@ -17,14 +17,13 @@ const StreakTracker: React.FC<StreakTrackerProps> = ({ streak }) => {
   return (
     <div className="card">
       <div className="card-header">
-        <h3 className="card-title">🔥 Streak</h3>
+        <h3 className="card-title">Streak</h3>
       </div>
       <div className="card-body">
         <div className="stat-value" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ color: 'var(--danger)', display: 'flex' }}>
-            {streak.current_streak >= 7 && '✨'}
-            {streak.current_streak >= 14 && '⭐'}
-            {streak.current_streak >= 30 && '🌟'}
+            {streak.current_streak >= 7 && ' (Hot)'}
+            {streak.current_streak >= 30 && ' (Master)'}
           </span>
           {streak.current_streak}
         </div>
@@ -32,13 +31,13 @@ const StreakTracker: React.FC<StreakTrackerProps> = ({ streak }) => {
 
         <div style={{ marginTop: '16px', padding: '12px', background: 'var(--background)', borderRadius: '8px' }}>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
-            🏅 Longest Streak: <strong>{streak.longest_streak} days</strong>
+            Longest Streak: <strong>{streak.longest_streak} days</strong>
           </p>
         </div>
 
         {streak.current_streak >= 7 && (
           <div className="alert alert-success" style={{ marginTop: '12px', padding: '12px', fontSize: '12px' }}>
-            🎉 Amazing! Keep the momentum going!
+            Keep the momentum going!
           </div>
         )}
       </div>
