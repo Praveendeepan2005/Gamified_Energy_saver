@@ -50,6 +50,7 @@ export interface Challenge {
   start_date: string;
   end_date: string;
   is_active: number;
+  is_completed?: number;
 }
 
 export interface Competition {

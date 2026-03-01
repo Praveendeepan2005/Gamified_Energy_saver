@@ -5,12 +5,12 @@ class EnergyLogModel {
   static create(logData) {
     return new Promise((resolve, reject) => {
       const { family_id, date, units_consumed, calculated_score, percentage_change } = logData;
-      
+
       db.run(
         `INSERT INTO energy_logs (family_id, date, units_consumed, calculated_score, percentage_change) 
          VALUES (?, ?, ?, ?, ?)`,
         [family_id, date, units_consumed, calculated_score, percentage_change],
-        function(err) {
+        function (err) {
           if (err) {
             if (err.message.includes('UNIQUE constraint failed')) {
               reject(new Error('You have already logged energy for this date'));
@@ -18,13 +18,13 @@ class EnergyLogModel {
               reject(err);
             }
           } else {
-            resolve({ 
-              id: this.lastID, 
-              family_id, 
-              date, 
-              units_consumed, 
+            resolve({
+              id: this.lastID,
+              family_id,
+              date,
+              units_consumed,
               calculated_score,
-              percentage_change 
+              percentage_change
             });
           }
         }
@@ -32,7 +32,7 @@ class EnergyLogModel {
     });
   }
 
-  // Get previous day's energy log
+  // Get previous energy log (most recent before current date)
   static getPreviousLog(familyId, currentDate) {
     return new Promise((resolve, reject) => {
       db.get(

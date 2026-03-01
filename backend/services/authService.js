@@ -110,6 +110,28 @@ class AuthService {
 
     return { success: true, message: 'Password has been reset successfully.' };
   }
+
+  // Change password
+  static async changePassword(email, currentPassword, newPassword) {
+    const family = await FamilyModel.findByEmail(email);
+    if (!family) {
+      throw new Error('No account found with this email.');
+    }
+
+    // Verify current password
+    const isPasswordValid = await bcrypt.compare(currentPassword, family.password);
+    if (!isPasswordValid) {
+      throw new Error('Current password is incorrect.');
+    }
+
+    // Hash new password
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(newPassword, saltRounds);
+
+    await FamilyModel.updatePassword(email, hashedPassword);
+
+    return { success: true, message: 'Password changed successfully.' };
+  }
 }
 
 module.exports = AuthService;

@@ -12,4 +12,7 @@ router.get('/all', authMiddleware, ChallengeController.getAll);
 // Create challenge (protected)
 router.post('/create', authMiddleware, ChallengeController.create);
 
+// Get activity heatmap data for the logged-in family
+router.get('/heatmap', authMiddleware, ChallengeController.getHeatmap);
+
 module.exports = router;

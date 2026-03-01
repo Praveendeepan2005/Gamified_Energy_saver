@@ -4,7 +4,8 @@ class ChallengeController {
   // Get active challenges
   static async getActive(req, res, next) {
     try {
-      const challenges = await ChallengeModel.getActive();
+      const familyId = req.family ? req.family.id : null;
+      const challenges = await ChallengeModel.getActive(familyId);
 
       res.status(200).json({
         count: challenges.length,
@@ -52,6 +53,17 @@ class ChallengeController {
         message: 'Challenge created successfully',
         challenge
       });
+    } catch (error) {
+      next(error);
+    }
+  }
+  // Get activity heatmap data for current family
+  static async getHeatmap(req, res, next) {
+    try {
+      const familyId = req.family.id;
+      const days = parseInt(req.query.days) || 90;
+      const data = await ChallengeModel.getActivityHeatmap(familyId, days);
+      res.status(200).json({ days, data });
     } catch (error) {
       next(error);
     }

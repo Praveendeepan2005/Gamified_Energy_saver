@@ -1,0 +1,323 @@
+/* ── Card wrapper ──────────────────────────────────────────────────── */
+.heatmap-card {
+    --cell-size: 13px;
+    --cell-gap: 3px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 24px 24px 20px;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ── Header row ────────────────────────────────────────────────────── */
+.heatmap-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.heatmap-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 3px;
+}
+
+.heatmap-subtitle {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin: 0;
+}
+
+/* ── Range tabs ────────────────────────────────────────────────────── */
+.heatmap-range-tabs {
+    display: flex;
+    gap: 4px;
+    background: #f1f5f9;
+    border-radius: 8px;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.heatmap-tab {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+}
+
+.heatmap-tab:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.heatmap-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Summary pills ─────────────────────────────────────────────────── */
+.heatmap-summary {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.heatmap-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.heatmap-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.dot-completed {
+    background: #16a34a;
+}
+
+.dot-logged {
+    background: #4ade80;
+}
+
+.dot-none {
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+}
+
+/* ── Outer scroll-wrapper ──────────────────────────────────────────── */
+.heatmap-scroll-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+}
+
+/* ── Inner layout ──────────────────────────────────────────────────── */
+.heatmap-body {
+    display: flex;
+    flex-direction: column;
+    min-width: fit-content;
+}
+
+/* Row that holds the spacer + month labels */
+.heatmap-month-offset-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 4px;
+}
+
+/* Spacer that matches the width of the day-labels column */
+.heatmap-day-labels-spacer {
+    width: calc(26px + 6px);
+    flex-shrink: 0;
+}
+
+/* ── Month markers row (Absolute positioning) ────────────────────────── */
+.heatmap-month-markers {
+    position: relative;
+    height: 1.4rem;
+    flex: 1;
+}
+
+.heatmap-month-marker {
+    position: absolute;
+    font-size: 0.65rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    line-height: 1;
+    top: 4px;
+}
+
+/* ── Grid row: day-labels + week columns ───────────────────────────── */
+.heatmap-grid-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+}
+
+/* ── Day-of-week labels (left column) ─────────────────────────────── */
+.heatmap-day-labels {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.heatmap-day-label {
+    height: var(--cell-size);
+    line-height: var(--cell-size);
+    font-size: 0.62rem;
+    color: #94a3b8;
+    text-align: right;
+    white-space: nowrap;
+    width: 26px;
+}
+
+/* ── Week columns ──────────────────────────────────────────────────── */
+.heatmap-grid {
+    display: flex;
+    flex-direction: row;
+    gap: var(--cell-gap);
+}
+
+.heatmap-week {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cell-gap);
+}
+
+/* ── Individual cells ──────────────────────────────────────────────── */
+.heatmap-cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    border-radius: 3px;
+    cursor: default;
+    flex-shrink: 0;
+    transition: transform 0.1s, box-shadow 0.1s;
+    outline: none;
+}
+
+.heatmap-cell:not(.heatmap-cell-empty):hover,
+.heatmap-cell:not(.heatmap-cell-empty):focus-visible {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.2);
+    z-index: 2;
+    position: relative;
+}
+
+.heatmap-cell-empty {
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* Status colours */
+.status-none {
+    background: #e9ecef;
+}
+
+.status-logged {
+    background: #4ade80;
+}
+
+.status-completed {
+    background: #16a34a;
+}
+
+/* ── Legend ────────────────────────────────────────────────────────── */
+.heatmap-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.heatmap-legend-label {
+    font-size: 0.72rem;
+    color: #94a3b8;
+}
+
+.heatmap-legend-cell {
+    cursor: default;
+    pointer-events: none;
+}
+
+.heatmap-legend-sep {
+    flex: 1;
+    min-width: 12px;
+}
+
+.heatmap-legend-item-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-right: 8px;
+}
+
+/* ── Loading state ─────────────────────────────────────────────────── */
+.heatmap-loading {
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* ── Tooltip ───────────────────────────────────────────────────────── */
+.heatmap-tooltip {
+    position: fixed;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .heatmap-card {
+        padding: 18px 14px 16px;
+    }
+
+    .heatmap-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .heatmap-range-tabs {
+        align-self: flex-start;
+    }
+
+    .heatmap-legend-sep {
+        display: none;
+    }
+
+    .heatmap-legend {
+        gap: 4px;
+        row-gap: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .heatmap-card {
+        --cell-size: 11px;
+        --cell-gap: 2px;
+    }
+
+    .heatmap-tab {
+        padding: 4px 8px;
+        font-size: 0.72rem;
+    }
+}

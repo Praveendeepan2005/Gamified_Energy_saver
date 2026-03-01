@@ -87,6 +87,11 @@ export const challengeService = {
     const response = await api.post('/challenges/create', data);
     return response.data;
   },
+
+  getHeatmap: async (days: number = 90) => {
+    const response = await api.get(`/challenges/heatmap?days=${days}`);
+    return response.data;
+  },
 };
 
 export const competitionService = {
@@ -107,6 +112,18 @@ export const competitionService = {
 
   getLeaderboard: async (competition_id: number) => {
     const response = await api.get(`/competitions/${competition_id}/leaderboard`);
+    return response.data;
+  },
+};
+
+export const profileService = {
+  getSummary: async () => {
+    const response = await api.get('/profile/summary');
+    return response.data;
+  },
+
+  changePassword: async (passwordData: any) => {
+    const response = await api.post('/profile/change-password', passwordData);
     return response.data;
   },
 };

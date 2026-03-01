@@ -91,6 +91,22 @@ class AuthController {
       next(error);
     }
   }
+
+  // Change password (authenticated)
+  static async changePassword(req, res, next) {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      const email = req.family.email;
+
+      const result = await AuthService.changePassword(email, currentPassword, newPassword);
+      res.status(200).json(result);
+    } catch (error) {
+      if (error.message === 'Current password is incorrect.') {
+        return res.status(401).json({ error: error.message });
+      }
+      next(error);
+    }
+  }
 }
 
 module.exports = AuthController;

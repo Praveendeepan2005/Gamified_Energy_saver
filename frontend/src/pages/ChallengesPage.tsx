@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { challengeService } from '../services';
 import { Challenge } from '../types';
+import ChallengeHeatmap from '../components/ChallengeHeatmap';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './ChallengesPage.css';
@@ -101,7 +102,7 @@ const ChallengesPage: React.FC = () => {
                             </div>
                         ) : (
                             challenges.map((challenge) => (
-                                <div key={challenge.id} className="challenge-card">
+                                <div key={challenge.id} className={`challenge-card ${challenge.is_completed ? 'completed' : ''}`}>
                                     <div className="challenge-icon">
                                         {challenge.category ? getCategoryIcon(challenge.category) : (
                                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -112,12 +113,21 @@ const ChallengesPage: React.FC = () => {
                                     <div className="challenge-content">
                                         <div className="challenge-top">
                                             <h3>{challenge.title}</h3>
-                                            <span className="days-left">
-                                                <svg className="timer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                {getDaysRemaining(challenge.end_date)} days left
-                                            </span>
+                                            {challenge.is_completed ? (
+                                                <span className="days-left completed-badge">
+                                                    <svg className="timer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                                                    </svg>
+                                                    Completed
+                                                </span>
+                                            ) : (
+                                                <span className="days-left">
+                                                    <svg className="timer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                    </svg>
+                                                    {getDaysRemaining(challenge.end_date)} days left
+                                                </span>
+                                            )}
                                         </div>
                                         <p className="challenge-desc">{challenge.description}</p>
 
@@ -148,6 +158,11 @@ const ChallengesPage: React.FC = () => {
                                 </div>
                             ))
                         )}
+                    </div>
+
+                    {/* Activity Heatmap */}
+                    <div style={{ marginTop: '40px' }}>
+                        <ChallengeHeatmap />
                     </div>
                 </div>
             </div>

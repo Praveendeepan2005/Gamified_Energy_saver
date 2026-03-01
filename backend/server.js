@@ -10,6 +10,7 @@ const energyRoutes = require('./routes/energyRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const competitionRoutes = require('./routes/competitionRoutes');
 const challengeRoutes = require('./routes/challengeRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 
 // Middleware
 const errorHandler = require('./middleware/errorHandler');
@@ -42,6 +43,7 @@ app.use('/api/energy', energyRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/competitions', competitionRoutes);
 app.use('/api/challenges', challengeRoutes);
+app.use('/api/profile', profileRoutes);
 
 // Error handling middleware
 app.use(errorHandler);

@@ -9,6 +9,7 @@ import StreakTracker from '../components/StreakTracker';
 import Leaderboard from '../components/Leaderboard';
 import ChallengesSection from '../components/ChallengesSection';
 import AchievementsList from '../components/AchievementsList';
+import ChallengeToast, { CompletedChallenge } from '../components/ChallengeToast';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './Dashboard.css';
@@ -18,6 +19,7 @@ const Dashboard: React.FC = () => {
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [motivationalMessage, setMotivationalMessage] = useState('');
+  const [completedChallenges, setCompletedChallenges] = useState<CompletedChallenge[]>([]);
 
   const fetchDashboard = async () => {
     try {
@@ -35,11 +37,22 @@ const Dashboard: React.FC = () => {
     fetchDashboard();
   }, []);
 
-  const handleEnergyLogged = (message: string) => {
+  const handleEnergyLogged = (message: string, resultData?: any) => {
     setMotivationalMessage(message);
-    fetchDashboard(); // Refresh dashboard data
+    fetchDashboard();
 
-    // Clear message after 5 seconds
+    // Extract completed challenges from the API scoring result and
+    // pass them to the toast system — one notification per challenge.
+    if (resultData?.scoring?.achievements) {
+      const challenges: CompletedChallenge[] = resultData.scoring.achievements.filter(
+        (a: any) => a.isChallenge
+      );
+      if (challenges.length > 0) {
+        setCompletedChallenges(challenges);
+      }
+    }
+
+    // Clear general motivational message after 5 s
     setTimeout(() => {
       setMotivationalMessage('');
     }, 5000);
@@ -50,7 +63,7 @@ const Dashboard: React.FC = () => {
       <>
         <Navbar />
         <div className="loading">
-          <div className="spinner"></div>
+          <div className="spinner" />
         </div>
       </>
     );
@@ -77,6 +90,7 @@ const Dashboard: React.FC = () => {
             <p>Let's make today count for the planet!</p>
           </div>
 
+          {/* General energy-log motivational message banner */}
           {motivationalMessage && (
             <div className="alert alert-success celebrate">
               {motivationalMessage}
@@ -120,6 +134,14 @@ const Dashboard: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Challenge completion toast notifications — rendered outside dashboard flow
+          so they sit in a fixed position on screen regardless of scroll position */}
+      <ChallengeToast
+        challenges={completedChallenges}
+        onDismissAll={() => setCompletedChallenges([])}
+      />
+
       <Footer />
     </>
   );

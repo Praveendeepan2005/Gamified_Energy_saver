@@ -151,6 +151,8 @@ code {
 .grid {
   display: grid;
   gap: 24px;
+  align-items: stretch;
+  /* equal-height cards in the same row */
 }
 
 .grid-2 {

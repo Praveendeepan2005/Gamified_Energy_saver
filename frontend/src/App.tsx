@@ -7,6 +7,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import LeaderboardPage from './pages/LeaderboardPage';
 import ChallengesPage from './pages/ChallengesPage';
+import ProfilePage from './pages/ProfilePage';
 import LandingPage from './pages/LandingPage';
 
 const PrivateRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -70,6 +71,14 @@ const App: React.FC = () => {
             element={
               <PrivateRoute>
                 <ChallengesPage />
+              </PrivateRoute>
+            }
+          />
+          <Route
+            path="/profile"
+            element={
+              <PrivateRoute>
+                <ProfilePage />
               </PrivateRoute>
             }
           />

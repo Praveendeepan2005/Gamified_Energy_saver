@@ -1,0 +1,277 @@
+/* ── Toast stack — fixed top-right, stacked vertically ─────────────── */
+.toast-stack {
+    position: fixed;
+    top: 80px;
+    /* below Navbar */
+    right: 20px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    pointer-events: none;
+    /* let clicks pass through the gap */
+}
+
+/* ── Individual toast card ──────────────────────────────────────────── */
+.challenge-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    pointer-events: all;
+    position: relative;
+}
+
+/* Enter: slide in from the right */
+.toast-enter {
+    animation: toastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Exit: slide back out to the right and fade */
+.toast-exit {
+    animation: toastSlideOut 0.35s ease-in forwards;
+}
+
+@keyframes toastSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateX(110%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes toastSlideOut {
+    0% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(110%);
+    }
+}
+
+/* ── Left accent bar ────────────────────────────────────────────────── */
+.toast-accent {
+    width: 4px;
+    align-self: stretch;
+    flex-shrink: 0;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Category-specific accent colours */
+.cat-accent-threshold {
+    background: #2563eb;
+}
+
+.cat-accent-improvement {
+    background: #16a34a;
+}
+
+.cat-accent-percentage {
+    background: #ea580c;
+}
+
+.cat-accent-streak {
+    background: #7c3aed;
+}
+
+.cat-accent-rank {
+    background: #b45309;
+}
+
+.cat-accent-default {
+    background: #475569;
+}
+
+/* ── Check icon ─────────────────────────────────────────────────────── */
+.toast-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 14px 0 14px 12px;
+    color: #16a34a;
+}
+
+.toast-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────── */
+.toast-body {
+    flex: 1;
+    padding: 12px 8px 0 10px;
+    min-width: 0;
+}
+
+/* Meta row: category badge + points */
+.toast-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.toast-category-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    border: 1px solid;
+}
+
+/* Badge colours match heatmap palette */
+.cat-threshold {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+.cat-improvement {
+    background: #f0fdf4;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.cat-percentage {
+    background: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+.cat-streak {
+    background: #fdf4ff;
+    color: #7e22ce;
+    border-color: #e9d5ff;
+}
+
+.cat-rank {
+    background: #fefce8;
+    color: #92400e;
+    border-color: #fde68a;
+}
+
+.cat-default {
+    background: #f8fafc;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.toast-reward {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    border: 1px solid #bbf7d0;
+}
+
+/* Challenge title */
+.toast-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Professional motivational message */
+.toast-message {
+    font-size: 0.78rem;
+    color: #475569;
+    margin: 0 0 10px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ── Auto-dismiss progress bar ──────────────────────────────────────── */
+.toast-progress-track {
+    height: 2px;
+    background: #f1f5f9;
+    border-radius: 1px;
+    margin: 0 0 0 0;
+    overflow: hidden;
+}
+
+.toast-progress-bar {
+    height: 100%;
+    background: #16a34a;
+    border-radius: 1px;
+    width: 100%;
+    animation: toastCountdown linear forwards;
+}
+
+@keyframes toastCountdown {
+    0% {
+        width: 100%;
+    }
+
+    100% {
+        width: 0%;
+    }
+}
+
+/* ── Close button ───────────────────────────────────────────────────── */
+.toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 10px 0 0;
+    color: #94a3b8;
+    flex-shrink: 0;
+    align-self: flex-start;
+    line-height: 1;
+    transition: color 0.15s;
+}
+
+.toast-close:hover {
+    color: #334155;
+}
+
+.toast-close svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .toast-stack {
+        top: 72px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+    }
+
+    .toast-message {
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+}

@@ -204,6 +204,13 @@
   transform: scale(1.05);
 }
 
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  color: #64748b;
+}
+
 .form-input.is-invalid {
   border-color: var(--danger);
   background-color: #fff5f5;

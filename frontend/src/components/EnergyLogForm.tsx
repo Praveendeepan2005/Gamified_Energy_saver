@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { energyService } from '../services';
 
 interface EnergyLogFormProps {
-  onSuccess: (message: string) => void;
+  onSuccess: (message: string, resultData?: any) => void;
 }
 
 const EnergyLogForm: React.FC<EnergyLogFormProps> = ({ onSuccess }) => {
@@ -24,7 +24,7 @@ const EnergyLogForm: React.FC<EnergyLogFormProps> = ({ onSuccess }) => {
 
     try {
       const result = await energyService.logEnergy(date, parseFloat(unitsConsumed));
-      onSuccess(result.motivationalMessage);
+      onSuccess(result.motivationalMessage, result);
       setUnitsConsumed('');
     } catch (err: any) {
       setError(err.response?.data?.error || 'Failed to log energy. Please try again.');

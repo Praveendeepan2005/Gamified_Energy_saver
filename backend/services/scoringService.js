@@ -3,6 +3,7 @@ const FamilyModel = require('../models/FamilyModel');
 const StreakModel = require('../models/StreakModel');
 const AchievementModel = require('../models/AchievementModel');
 const ChallengeModel = require('../models/ChallengeModel');
+const { getChallengeMessage } = require('../utils/challengeMessages');
 
 class ScoringService {
   /**
@@ -171,6 +172,7 @@ class ScoringService {
           isCompleted = unitsConsumed <= challenge.target_units;
           break;
         case 'improvement':
+          // Must ensure there IS a previous log to compare against legitimately
           isCompleted = previousUnits !== null && unitsConsumed < previousUnits;
           break;
         case 'percentage':
@@ -189,13 +191,18 @@ class ScoringService {
       }
 
       if (isCompleted) {
-        // Challenge completed!
+        // Challenge completed — look up a category-specific professional message.
+        const motivationalMessage = getChallengeMessage(challenge.category);
+
         await ChallengeModel.markCompleted(challenge.id, familyId);
         totalRewards += challenge.reward_points;
 
         achievements.push({
           name: challenge.title,
-          description: `Completed challenge: ${challenge.description}`
+          description: motivationalMessage,
+          category: challenge.category,
+          rewardPoints: challenge.reward_points,
+          isChallenge: true
         });
       }
     }

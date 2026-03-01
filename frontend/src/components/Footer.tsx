@@ -24,6 +24,7 @@ const Footer: React.FC = () => {
                             <Link to="/dashboard">Dashboard</Link>
                             <Link to="/leaderboard">Leaderboard</Link>
                             <Link to="/challenges">Challenges</Link>
+                            <Link to="/profile">Profile</Link>
                         </div>
 
                         <div className="footer-links-group">

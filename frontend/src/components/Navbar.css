@@ -57,6 +57,12 @@
 .navbar-family {
   font-weight: 600;
   color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navbar-family:hover {
+  color: var(--primary-green);
 }
 
 .btn-logout {

@@ -27,7 +27,7 @@ const Navbar: React.FC = () => {
                 <Link to="/leaderboard" className="navbar-link">Leaderboard</Link>
                 <Link to="/challenges" className="navbar-link">Challenges</Link>
                 <div className="navbar-user">
-                  <span className="navbar-family">{family?.family_name}</span>
+                  <Link to="/profile" className="navbar-family">{family?.family_name}</Link>
                   <button onClick={handleLogout} className="btn-logout">
                     Logout
                   </button>

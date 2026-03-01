@@ -1,0 +1,182 @@
+/* ── Card shell ─────────────────────────────────────────────────────── */
+.achievements-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────── */
+.achievements-header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.achievements-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.achievements-title-icon {
+    width: 20px;
+    height: 20px;
+    color: #b45309;
+}
+
+.achievements-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+/* ── Scrollable list ─────────────────────────────────────────────────── */
+.achievements-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Subtle inset shadow when scrollable */
+    scrollbar-width: thin;
+    scrollbar-color: #e2e8f0 transparent;
+}
+
+.achievements-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.achievements-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.achievements-list::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+/* ── Individual achievement row ─────────────────────────────────────── */
+.achievement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--primary-green, #16a34a);
+    border-radius: 8px;
+    transition: background 0.15s, border-color 0.15s;
+    min-width: 0;
+    /* allow text truncation inside flex child */
+}
+
+.achievement-item:hover {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: var(--primary-green, #16a34a);
+}
+
+/* ── Badge icon circle ──────────────────────────────────────────────── */
+.achievement-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fef9c3;
+    border: 1px solid #fde68a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* ── Text block ─────────────────────────────────────────────────────── */
+.achievement-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.achievement-desc {
+    font-size: 0.75rem;
+    color: #475569;
+    margin: 0 0 5px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.achievement-date {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────── */
+.achievements-empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    text-align: center;
+    gap: 10px;
+    color: #94a3b8;
+}
+
+.achievements-empty-icon {
+    width: 40px;
+    height: 40px;
+    color: #d1d5db;
+}
+
+.achievements-empty p {
+    font-size: 0.85rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .achievements-list {
+        max-height: 320px;
+    }
+
+    .achievement-item {
+        padding: 10px 12px;
+    }
+
+    .achievement-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
