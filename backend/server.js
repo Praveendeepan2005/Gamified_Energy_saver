@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const initDatabase = require('./config/initDatabase');
+const seedScenarios = require('./seedScenarios');
 
 // Routes
 const authRoutes = require('./routes/authRoutes');
@@ -11,6 +12,9 @@ const dashboardRoutes = require('./routes/dashboardRoutes');
 const competitionRoutes = require('./routes/competitionRoutes');
 const challengeRoutes = require('./routes/challengeRoutes');
 const profileRoutes = require('./routes/profileRoutes');
+const scenarioRoutes = require('./routes/scenarioRoutes');
+const activityRoutes = require('./routes/activityRoutes');
+const seedActivities = require('./seedActivities');
 
 // Middleware
 const errorHandler = require('./middleware/errorHandler');
@@ -44,6 +48,8 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/competitions', competitionRoutes);
 app.use('/api/challenges', challengeRoutes);
 app.use('/api/profile', profileRoutes);
+app.use('/api/scenarios', scenarioRoutes);
+app.use('/api/activities', activityRoutes);
 
 // Error handling middleware
 app.use(errorHandler);
@@ -56,6 +62,8 @@ app.use((req, res) => {
 // Initialize database and start server
 initDatabase()
   .then(() => {
+    seedScenarios();
+    seedActivities();
     app.listen(PORT, () => {
       console.log(`✅ Server running on port ${PORT}`);
       console.log(`🌐 Environment: ${process.env.NODE_ENV || 'development'}`);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { dashboardService, energyService } from '../services';
+import { dashboardService } from '../services';
 import { DashboardSummary } from '../types';
 import EnergyScoreCard from '../components/EnergyScoreCard';
 import EnergyLogForm from '../components/EnergyLogForm';
@@ -62,8 +62,23 @@ const Dashboard: React.FC = () => {
     return (
       <>
         <Navbar />
-        <div className="loading">
-          <div className="spinner" />
+        <div className="dashboard-container">
+          <div className="container">
+            <div className="skeleton-title skeleton mb-8" style={{ height: '40px', width: '300px' }}></div>
+
+            <div className="grid grid-3 mb-8">
+              {[1, 2, 3].map(i => (
+                <div key={i} className="card skeleton-rect skeleton" style={{ height: '160px' }}></div>
+              ))}
+            </div>
+
+            <div className="card skeleton-rect skeleton mb-8" style={{ height: '120px' }}></div>
+
+            <div className="grid grid-2">
+              <div className="card skeleton-rect skeleton" style={{ height: '300px' }}></div>
+              <div className="card skeleton-rect skeleton" style={{ height: '300px' }}></div>
+            </div>
+          </div>
         </div>
       </>
     );
@@ -111,8 +126,18 @@ const Dashboard: React.FC = () => {
             />
             <StreakTracker streak={summary.streak} />
             <div className="card stat-card">
-              <div className="stat-value">{summary.weeklyStats.entries}</div>
-              <div className="stat-label">Logs This Week</div>
+              <div className="card-header">
+                <h3 className="card-title" style={{ fontSize: '15px' }}>
+                  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ opacity: 0.8 }}>
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  Weekly Activity
+                </h3>
+              </div>
+              <div className="stat-card-body">
+                <div className="stat-value">{summary.weeklyStats.entries}</div>
+                <div className="stat-label">Logs this week</div>
+              </div>
             </div>
           </div>
 

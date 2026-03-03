@@ -25,7 +25,7 @@ class AuthController {
         ...result
       });
     } catch (error) {
-      if (error.message === 'Email already registered') {
+      if (error.message.includes('already registered')) {
         return res.status(409).json({ error: error.message });
       }
       next(error);
@@ -50,7 +50,7 @@ class AuthController {
         ...result
       });
     } catch (error) {
-      if (error.message === 'Invalid credentials') {
+      if (error.message.includes('No account found') || error.message.includes('Invalid email or password')) {
         return res.status(401).json({ error: error.message });
       }
       next(error);

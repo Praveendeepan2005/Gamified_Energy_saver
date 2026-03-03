@@ -8,7 +8,7 @@ class StreakModel {
         `INSERT OR IGNORE INTO streaks (family_id, current_streak, longest_streak) 
          VALUES (?, 0, 0)`,
         [familyId],
-        function(err) {
+        function (err) {
           if (err) {
             reject(err);
           } else {
@@ -44,14 +44,14 @@ class StreakModel {
          SET current_streak = ?, longest_streak = ?, last_entry_date = ?, updated_at = CURRENT_TIMESTAMP 
          WHERE family_id = ?`,
         [currentStreak, longestStreak, lastEntryDate, familyId],
-        function(err) {
+        function (err) {
           if (err) {
             reject(err);
           } else {
-            resolve({ 
-              family_id: familyId, 
-              current_streak: currentStreak, 
-              longest_streak: longestStreak 
+            resolve({
+              family_id: familyId,
+              current_streak: currentStreak,
+              longest_streak: longestStreak
             });
           }
         }
@@ -59,22 +59,21 @@ class StreakModel {
     });
   }
 
-  // Reset current streak
-  static resetCurrent(familyId) {
+  // Reset current streak and update last_entry_date so next save measures the gap correctly
+  static resetCurrent(familyId, date = null) {
     return new Promise((resolve, reject) => {
-      db.run(
-        `UPDATE streaks 
-         SET current_streak = 0, updated_at = CURRENT_TIMESTAMP 
-         WHERE family_id = ?`,
-        [familyId],
-        function(err) {
-          if (err) {
-            reject(err);
-          } else {
-            resolve({ family_id: familyId, current_streak: 0 });
-          }
+      const query = date
+        ? `UPDATE streaks SET current_streak = 0, last_entry_date = ?, updated_at = CURRENT_TIMESTAMP WHERE family_id = ?`
+        : `UPDATE streaks SET current_streak = 0, updated_at = CURRENT_TIMESTAMP WHERE family_id = ?`;
+      const params = date ? [date, familyId] : [familyId];
+
+      db.run(query, params, function (err) {
+        if (err) {
+          reject(err);
+        } else {
+          resolve({ family_id: familyId, current_streak: 0 });
         }
-      );
+      });
     });
   }
 }

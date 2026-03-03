@@ -5,12 +5,14 @@ import { authService } from '../services';
 interface AuthContextType {
   family: Family | null;
   token: string | null;
+  isLoading: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (data: {
     family_name: string;
     email: string;
     password: string;
     members: number;
+    agreedToTerms: boolean;
   }) => Promise<void>;
   logout: () => void;
   isAuthenticated: boolean;
@@ -21,9 +23,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [family, setFamily] = useState<Family | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Load from localStorage on mount
+    // Load from localStorage on mount — set isLoading to false when done
     const storedToken = localStorage.getItem('token');
     const storedFamily = localStorage.getItem('family');
 
@@ -31,6 +34,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setToken(storedToken);
       setFamily(JSON.parse(storedFamily));
     }
+
+    setIsLoading(false);
   }, []);
 
   const login = async (email: string, password: string) => {
@@ -46,6 +51,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     email: string;
     password: string;
     members: number;
+    agreedToTerms: boolean;
   }) => {
     const response: AuthResponse = await authService.register(data);
     setToken(response.token);
@@ -65,6 +71,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       value={{
         family,
         token,
+        isLoading,
         login,
         register,
         logout,

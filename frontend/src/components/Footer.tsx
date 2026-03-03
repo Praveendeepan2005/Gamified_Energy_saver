@@ -29,15 +29,15 @@ const Footer: React.FC = () => {
 
                         <div className="footer-links-group">
                             <h4>Support</h4>
-                            <button className="footer-link-btn" onClick={() => window.alert('Help Center coming soon!')}>Help Center</button>
-                            <button className="footer-link-btn" onClick={() => window.alert('FAQ coming soon!')}>FAQ</button>
-                            <button className="footer-link-btn" onClick={() => window.alert('Contact support at: support@energysaver.com')}>Contact Us</button>
+                            <Link to="/help">Help Center</Link>
+                            <Link to="/faq">FAQ</Link>
+                            <Link to="/contact">Contact Us</Link>
                         </div>
 
                         <div className="footer-links-group">
                             <h4>Legal</h4>
-                            <button className="footer-link-btn" onClick={() => window.alert('Privacy Policy coming soon!')}>Privacy Policy</button>
-                            <button className="footer-link-btn" onClick={() => window.alert('Terms of Service coming soon!')}>Terms of Service</button>
+                            <Link to="/privacy">Privacy Policy</Link>
+                            <Link to="/terms">Terms of Service</Link>
                         </div>
                     </div>
                 </div>

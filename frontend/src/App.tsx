@@ -9,15 +9,32 @@ import LeaderboardPage from './pages/LeaderboardPage';
 import ChallengesPage from './pages/ChallengesPage';
 import ProfilePage from './pages/ProfilePage';
 import LandingPage from './pages/LandingPage';
+import HelpCenterPage from './pages/HelpCenterPage';
+import FaqPage from './pages/FaqPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import AwarenessPage from './pages/AwarenessPage';
 
+// Shows nothing while auth state is being restored from localStorage.
+// Prevents premature redirects on page reload.
 const PrivateRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
-  const { isAuthenticated } = useAuth();
-  return isAuthenticated ? children : <Navigate to="/login" />;
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  return isAuthenticated ? children : <Navigate to="/login" replace />;
 };
 
 const PublicRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
-  const { isAuthenticated } = useAuth();
-  return !isAuthenticated ? children : <Navigate to="/dashboard" />;
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  return !isAuthenticated ? children : <Navigate to="/dashboard" replace />;
+};
+
+// Wildcard fallback: send to dashboard if logged in, login if not
+const FallbackRedirect: React.FC = () => {
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return null;
+  return <Navigate to={isAuthenticated ? '/dashboard' : '/login'} replace />;
 };
 
 const App: React.FC = () => {
@@ -82,7 +99,20 @@ const App: React.FC = () => {
               </PrivateRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/dashboard" />} />
+          <Route
+            path="/awareness"
+            element={
+              <PrivateRoute>
+                <AwarenessPage />
+              </PrivateRoute>
+            }
+          />
+          <Route path="/help" element={<HelpCenterPage />} />
+          <Route path="/faq" element={<FaqPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/privacy" element={<PrivacyPolicyPage />} />
+          <Route path="/terms" element={<TermsOfServicePage />} />
+          <Route path="*" element={<FallbackRedirect />} />
         </Routes>
       </AuthProvider>
     </Router>
@@ -90,3 +120,4 @@ const App: React.FC = () => {
 };
 
 export default App;
+

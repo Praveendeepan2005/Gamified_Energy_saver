@@ -94,8 +94,29 @@ const LeaderboardPage: React.FC = () => {
 
                     <div className="leaderboard-table-card">
                         {loading ? (
-                            <div className="loading">
-                                <div className="spinner"></div>
+                            <div className="table-responsive">
+                                <table className="leaderboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th className="th-rank">Rank</th>
+                                            <th className="th-family">Family</th>
+                                            <th className="th-level">Level</th>
+                                            <th className="th-members">Members</th>
+                                            <th className="th-score text-right">Total Score</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {Array.from({ length: 10 }).map((_, i) => (
+                                            <tr key={i}>
+                                                <td className="td-rank"><div className="skeleton" style={{ height: '24px', width: '30px' }}></div></td>
+                                                <td className="td-family"><div className="skeleton" style={{ height: '24px', width: '150px' }}></div></td>
+                                                <td className="td-level"><div className="skeleton" style={{ height: '24px', width: '80px', borderRadius: '12px' }}></div></td>
+                                                <td className="td-members"><div className="skeleton" style={{ height: '24px', width: '40px' }}></div></td>
+                                                <td className="td-score text-right"><div className="skeleton" style={{ height: '24px', width: '60px', marginLeft: 'auto' }}></div></td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
                             </div>
                         ) : filteredLeaderboard.length === 0 ? (
                             <div className="empty-state">

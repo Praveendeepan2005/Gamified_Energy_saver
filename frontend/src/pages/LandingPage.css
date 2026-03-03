@@ -277,3 +277,88 @@
         justify-content: center;
     }
 }
+
+/* ─── Landing Page Particle Animations ─────────────────────────── */
+
+.landing-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Floating lightning bolts */
+.lp-bolt {
+    position: absolute;
+    opacity: 0;
+    animation: lpBoltFloat linear infinite;
+    will-change: transform, opacity;
+}
+
+.lp-bolt svg {
+    fill: rgba(16, 185, 129, 0.22);
+    stroke: none;
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
+}
+
+@keyframes lpBoltFloat {
+    0% {
+        transform: translateY(0) rotate(-5deg) scale(0.8);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    85% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-105vh) rotate(15deg) scale(1.15);
+        opacity: 0;
+    }
+}
+
+/* Pulsing energy rings */
+.lp-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(16, 185, 129, 0.25);
+    animation: lpRingPulse ease-out infinite;
+    will-change: transform, opacity;
+}
+
+@keyframes lpRingPulse {
+    0% {
+        transform: scale(0);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(5);
+        opacity: 0;
+    }
+}
+
+/* Drifting orbs */
+.lp-orb {
+    position: absolute;
+    border-radius: 50%;
+    animation: lpOrbDrift ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes lpOrbDrift {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(25px, -35px);
+    }
+}
+
+/* ────────────────────────────────────────────────────────────────── */

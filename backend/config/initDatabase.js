@@ -147,7 +147,6 @@ const initDatabase = () => {
           reject(err);
         } else {
           console.log('✅ Achievements table created');
-          resolve();
         }
       });
 
@@ -167,6 +166,137 @@ const initDatabase = () => {
           console.error('❌ Error creating challenge_completions table:', err.message);
         } else {
           console.log('✅ Challenge_completions table created');
+        }
+      });
+
+      // 9️⃣ Energy Scenarios Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS energy_scenarios (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          scenario_text TEXT NOT NULL,
+          option_a TEXT NOT NULL,
+          option_b TEXT NOT NULL,
+          correct_option TEXT NOT NULL,
+          educational_feedback TEXT NOT NULL,
+          points_reward INTEGER DEFAULT 50,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+      `, (err) => {
+        if (err) {
+          console.error('❌ Error creating energy_scenarios table:', err.message);
+        } else {
+          console.log('✅ Energy Scenarios table created');
+        }
+      });
+
+      // 🔟 Family Scenario Responses Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS family_scenario_responses (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          family_id INTEGER NOT NULL,
+          scenario_id INTEGER NOT NULL,
+          is_correct INTEGER NOT NULL,
+          responded_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (family_id) REFERENCES families(id) ON DELETE CASCADE,
+          FOREIGN KEY (scenario_id) REFERENCES energy_scenarios(id) ON DELETE CASCADE,
+          UNIQUE(family_id, scenario_id)
+        )
+      `, (err) => {
+        if (err) {
+          console.error('❌ Error creating scenario responses table:', err.message);
+        } else {
+          console.log('✅ Scenario Responses table created');
+        }
+      });
+
+      // 1️⃣1️⃣ Quizzes Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS quizzes (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          title TEXT NOT NULL,
+          description TEXT,
+          points_reward INTEGER DEFAULT 100,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+      `, (err) => {
+        if (err) console.error('❌ Error creating quizzes table:', err.message);
+        else console.log('✅ Quizzes table created');
+      });
+
+      // 1️⃣2️⃣ Quiz Questions Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS quiz_questions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          quiz_id INTEGER NOT NULL,
+          question_text TEXT NOT NULL,
+          option_a TEXT NOT NULL,
+          option_b TEXT NOT NULL,
+          option_c TEXT,
+          option_d TEXT,
+          correct_option TEXT NOT NULL,
+          feedback TEXT,
+          FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE
+        )
+      `, (err) => {
+        if (err) console.error('❌ Error creating quiz_questions table:', err.message);
+        else console.log('✅ Quiz Questions table created');
+      });
+
+      // 1️⃣3️⃣ Family Quiz Completions Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS quiz_completions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          family_id INTEGER NOT NULL,
+          quiz_id INTEGER NOT NULL,
+          score INTEGER NOT NULL,
+          earned_badge TEXT,
+          completed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (family_id) REFERENCES families(id) ON DELETE CASCADE,
+          FOREIGN KEY (quiz_id) REFERENCES quizzes(id) ON DELETE CASCADE,
+          UNIQUE(family_id, quiz_id)
+        )
+      `, (err) => {
+        if (err) console.error('❌ Error creating quiz_completions table:', err.message);
+        else console.log('✅ Quiz Completions table created');
+      });
+
+      // 1️⃣4️⃣ Energy Predictions Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS energy_predictions (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          family_id INTEGER NOT NULL,
+          target_date DATE NOT NULL,
+          predicted_trend TEXT NOT NULL, -- 'less', 'more', 'same'
+          actual_trend TEXT,
+          is_accurate INTEGER, -- null until verified
+          points_earned INTEGER DEFAULT 0,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (family_id) REFERENCES families(id) ON DELETE CASCADE,
+          UNIQUE(family_id, target_date)
+        )
+      `, (err) => {
+        if (err) console.error('❌ Error creating energy_predictions table:', err.message);
+        else console.log('✅ Energy Predictions table created');
+      });
+
+      // 1️⃣5️⃣ Streak Boosters Table
+      db.run(`
+        CREATE TABLE IF NOT EXISTS streak_boosters (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          family_id INTEGER NOT NULL,
+          target_date DATE NOT NULL,
+          is_accepted INTEGER DEFAULT 0,
+          is_fulfilled INTEGER DEFAULT 0,
+          points_reward INTEGER DEFAULT 100,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+          FOREIGN KEY (family_id) REFERENCES families(id) ON DELETE CASCADE,
+          UNIQUE(family_id, target_date)
+        )
+      `, (err) => {
+        if (err) console.error('❌ Error creating streak_boosters table:', err.message);
+        else {
+          console.log('✅ Streak Boosters table created');
+          resolve();
         }
       });
     });

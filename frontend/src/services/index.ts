@@ -7,6 +7,7 @@ export const authService = {
     email: string;
     password: string;
     members: number;
+    agreedToTerms: boolean;
   }): Promise<AuthResponse> => {
     const response = await api.post('/auth/register', data);
     return response.data;
@@ -124,6 +125,50 @@ export const profileService = {
 
   changePassword: async (passwordData: any) => {
     const response = await api.post('/profile/change-password', passwordData);
+    return response.data;
+  },
+};
+
+export const scenarioService = {
+  getNext: async () => {
+    const response = await api.get('/scenarios/next');
+    return response.data;
+  },
+
+  submitAnswer: async (scenarioId: number, answer: string) => {
+    const response = await api.post('/scenarios/submit', { scenarioId, answer });
+    return response.data;
+  },
+};
+
+export const activityService = {
+  getQuizzes: async () => {
+    const response = await api.get('/activities/quizzes');
+    return response.data;
+  },
+
+  getQuizQuestions: async (quizId: number) => {
+    const response = await api.get(`/activities/quizzes/${quizId}/questions`);
+    return response.data;
+  },
+
+  submitQuiz: async (data: { quizId: number; score: number; answers: any }) => {
+    const response = await api.post('/activities/quizzes/submit', data);
+    return response.data;
+  },
+
+  submitPrediction: async (data: { targetDate: string; predictedTrend: string }) => {
+    const response = await api.post('/activities/predictions', data);
+    return response.data;
+  },
+
+  getPredictions: async () => {
+    const response = await api.get('/activities/predictions');
+    return response.data;
+  },
+
+  acceptStreakBooster: async (data: { targetDate: string }) => {
+    const response = await api.post('/activities/streak-boosters/accept', data);
     return response.data;
   },
 };

@@ -1,23 +1,101 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import './LandingPage.css';
+
+const LANDING_PAGE_KEY = 'landingPageLastShown';
+const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
 const LandingPage: React.FC = () => {
     const { isAuthenticated } = useAuth();
 
-    // If already authenticated, redirect to dashboard or just let them see the landing page?
-    // Let's let them see the landing page, but the buttons will adapt.
-    // Or just redirect them since usually logged-in users want the dashboard.
-    // We will redirect them for a smoother experience.
-    if (isAuthenticated) {
+    // Determine if an authenticated user should skip to dashboard.
+    // Computed synchronously so the value is stable on first render.
+    const lastShown = localStorage.getItem(LANDING_PAGE_KEY);
+    const now = Date.now();
+    const shouldRedirect =
+        isAuthenticated &&
+        !!lastShown &&
+        now - parseInt(lastShown, 10) < TWENTY_FOUR_HOURS_MS;
+
+    // ✅ Hook is always called unconditionally — React Rules of Hooks.
+    // Stamp the timestamp only when we are actually rendering the landing page.
+    useEffect(() => {
+        if (!shouldRedirect) {
+            localStorage.setItem(LANDING_PAGE_KEY, Date.now().toString());
+        }
+    }, [shouldRedirect]);
+
+    // Redirect authenticated users who saw the page within the last 24 h
+    if (shouldRedirect) {
         return <Navigate to="/dashboard" replace />;
     }
 
     return (
         <div className="landing-page">
             <Navbar />
+
+            {/* ── Energy Particle Background ── */}
+            <div className="landing-particles">
+
+                {/* Floating lightning bolts */}
+                {[
+                    { left: '4%', bottom: '-4%', size: 24, delay: '0s', dur: '8s' },
+                    { left: '14%', bottom: '-4%', size: 16, delay: '2s', dur: '10s' },
+                    { left: '25%', bottom: '-4%', size: 30, delay: '1s', dur: '7s' },
+                    { left: '37%', bottom: '-4%', size: 18, delay: '3.5s', dur: '9s' },
+                    { left: '50%', bottom: '-4%', size: 26, delay: '0.5s', dur: '6.5s' },
+                    { left: '62%', bottom: '-4%', size: 14, delay: '4s', dur: '11s' },
+                    { left: '73%', bottom: '-4%', size: 32, delay: '1.8s', dur: '7.5s' },
+                    { left: '82%', bottom: '-4%', size: 20, delay: '5s', dur: '9.5s' },
+                    { left: '90%', bottom: '-4%', size: 22, delay: '2.5s', dur: '8.5s' },
+                    { left: '96%', bottom: '-4%', size: 16, delay: '0.2s', dur: '6s' },
+                ].map((b, i) => (
+                    <div key={i} className="lp-bolt" style={{
+                        left: b.left, bottom: b.bottom,
+                        animationDelay: b.delay, animationDuration: b.dur
+                    }}>
+                        <svg width={b.size} height={b.size} viewBox="0 0 24 24">
+                            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
+                        </svg>
+                    </div>
+                ))}
+
+                {/* Pulsing energy rings */}
+                {[
+                    { left: '10%', top: '25%', size: 70, delay: '0s', dur: '5s' },
+                    { left: '60%', top: '15%', size: 90, delay: '2s', dur: '6s' },
+                    { left: '80%', top: '60%', size: 55, delay: '1s', dur: '4.5s' },
+                    { left: '30%', top: '70%', size: 80, delay: '3.5s', dur: '5.5s' },
+                ].map((r, i) => (
+                    <div key={i} className="lp-ring" style={{
+                        left: r.left, top: r.top,
+                        width: r.size, height: r.size,
+                        marginLeft: -r.size / 2, marginTop: -r.size / 2,
+                        animationDelay: r.delay, animationDuration: r.dur
+                    }} />
+                ))}
+
+                {/* Drifting orbs */}
+                {[
+                    { left: '2%', top: '10%', size: 220, dur: '7s', delay: '0s', color: 'rgba(16,185,129,0.07)' },
+                    { left: '70%', top: '5%', size: 280, dur: '9s', delay: '1s', color: 'rgba(16,185,129,0.05)' },
+                    { left: '40%', top: '50%', size: 180, dur: '11s', delay: '2s', color: 'rgba(59,130,246,0.06)' },
+                    { left: '80%', top: '70%', size: 150, dur: '8s', delay: '0.5s', color: 'rgba(16,185,129,0.06)' },
+                    { left: '-5%', top: '60%', size: 200, dur: '10s', delay: '3s', color: 'rgba(59,130,246,0.05)' },
+                ].map((o, i) => (
+                    <div key={i} className="lp-orb" style={{
+                        left: o.left, top: o.top,
+                        width: o.size, height: o.size,
+                        background: `radial-gradient(circle at 35% 35%, ${o.color}, transparent 70%)`,
+                        animationDuration: o.dur, animationDelay: o.delay
+                    }} />
+                ))}
+
+            </div>
+            {/* ── /Energy Particle Background ── */}
 
             <main className="hero-section">
                 <div className="hero-badge">
@@ -54,7 +132,7 @@ const LandingPage: React.FC = () => {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                             </svg>
                         </div>
-                        <h3>Track & Analyze</h3>
+                        <h3>Track &amp; Analyze</h3>
                         <p>Keep a daily log of your energy consumption and visualize your family's progress with beautiful charts.</p>
                     </div>
 
@@ -79,6 +157,7 @@ const LandingPage: React.FC = () => {
                     </div>
                 </div>
             </main>
+            <Footer />
         </div>
     );
 };

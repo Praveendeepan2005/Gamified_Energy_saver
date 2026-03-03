@@ -13,7 +13,16 @@ const authMiddleware = async (req, res, next) => {
     const token = authHeader.substring(7); // Remove 'Bearer ' prefix
 
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    let decoded;
+    try {
+      decoded = jwt.verify(token, process.env.JWT_SECRET);
+    } catch (err) {
+      return res.status(401).json({ error: 'Invalid or expired token. Authorization denied.' });
+    }
+
+    if (!decoded || !decoded.id) {
+      return res.status(401).json({ error: 'Malformed token. Authorization denied.' });
+    }
 
     // Check if family still exists in DB (crucial after wipes or deletions)
     const family = await FamilyModel.findById(decoded.id);
@@ -28,7 +37,12 @@ const authMiddleware = async (req, res, next) => {
       family_name: family.family_name
     };
 
-    next();
+    if (typeof next === 'function') {
+      next();
+    } else {
+      console.error('Next is not a function in authMiddleware');
+      res.status(500).json({ error: 'Internal server error in middleware chain' });
+    }
   } catch (error) {
     if (error.name === 'TokenExpiredError') {
       return res.status(401).json({ error: 'Token expired. Please login again.' });

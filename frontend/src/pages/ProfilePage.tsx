@@ -62,9 +62,28 @@ const ProfilePage: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="loading-container">
+            <div className="profile-page">
                 <Navbar />
-                <div className="spinner"></div>
+                <div className="container" style={{ paddingTop: '32px' }}>
+                    <div className="skeleton skeleton-title" style={{ width: '250px' }}></div>
+                    <div className="profile-grid">
+                        <div className="profile-sidebar">
+                            <div className="card skeleton skeleton-rect" style={{ height: '400px' }}></div>
+                        </div>
+                        <div className="profile-main">
+                            <div className="grid grid-4" style={{ gap: '16px' }}>
+                                {[1, 2, 3, 4].map(i => (
+                                    <div key={i} className="card skeleton skeleton-rect" style={{ height: '80px' }}></div>
+                                ))}
+                            </div>
+                            <div className="card skeleton skeleton-rect" style={{ height: '200px', marginTop: '32px' }}></div>
+                            <div className="grid grid-2" style={{ gap: '32px', marginTop: '32px' }}>
+                                <div className="card skeleton skeleton-rect" style={{ height: '300px' }}></div>
+                                <div className="card skeleton skeleton-rect" style={{ height: '300px' }}></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         );
     }

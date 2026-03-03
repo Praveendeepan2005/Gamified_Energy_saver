@@ -20,7 +20,9 @@ const registerValidation = [
     .notEmpty().withMessage('Family name is required')
     .isLength({ min: 2 }).withMessage('Family name must be at least 2 characters long'),
   body('members')
-    .isInt({ min: 1, max: 20 }).withMessage('Number of members must be between 1 and 20')
+    .isInt({ min: 1, max: 20 }).withMessage('Number of members must be between 1 and 20'),
+  body('agreedToTerms')
+    .custom(value => value === true || value === 'true').withMessage('You must agree to the Terms and Conditions')
 ];
 
 const loginValidation = [

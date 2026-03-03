@@ -17,7 +17,10 @@ const Navbar: React.FC = () => {
       <div className="container">
         <div className="navbar-content">
           <Link to="/" className="navbar-brand">
-            Energy Saver
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ color: 'var(--primary-green)' }}>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Gamified Energy
           </Link>
 
           <div className="navbar-menu">
@@ -26,6 +29,7 @@ const Navbar: React.FC = () => {
                 <Link to="/dashboard" className="navbar-link">Dashboard</Link>
                 <Link to="/leaderboard" className="navbar-link">Leaderboard</Link>
                 <Link to="/challenges" className="navbar-link">Challenges</Link>
+                <Link to="/awareness" className="navbar-link">Awareness Center</Link>
                 <div className="navbar-user">
                   <Link to="/profile" className="navbar-family">{family?.family_name}</Link>
                   <button onClick={handleLogout} className="btn-logout">

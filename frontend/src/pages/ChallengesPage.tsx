@@ -87,9 +87,9 @@ const ChallengesPage: React.FC = () => {
 
                     <div className="challenges-grid">
                         {loading ? (
-                            <div className="loading">
-                                <div className="spinner"></div>
-                            </div>
+                            Array.from({ length: 6 }).map((_, i) => (
+                                <div key={i} className="card skeleton-rect skeleton" style={{ height: '200px', borderRadius: '16px' }}></div>
+                            ))
                         ) : challenges.length === 0 ? (
                             <div className="empty-state">
                                 <div className="empty-icon">

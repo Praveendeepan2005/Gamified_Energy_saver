@@ -113,24 +113,26 @@ class ScoringService {
     }
 
     const lastDate = streak.last_entry_date;
-    const current = new Date(currentDate);
 
     if (savedEnergy) {
       if (lastDate) {
-        const last = new Date(lastDate);
-        const diffTime = Math.abs(current - last);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        // Use calendar-day diff by parsing date parts directly (avoids UTC/local timezone issues)
+        const [cy, cm, cd] = currentDate.split('-').map(Number);
+        const [ly, lm, ld] = lastDate.split('-').map(Number);
+        const current = new Date(cy, cm - 1, cd);
+        const last = new Date(ly, lm - 1, ld);
+        const diffDays = Math.round((current - last) / (1000 * 60 * 60 * 24));
 
         if (diffDays === 1) {
-          // Consecutive day
+          // Consecutive day — increment streak
           streak.current_streak += 1;
         } else if (diffDays > 1) {
-          // Streak broken - restart
+          // Gap — restart streak
           streak.current_streak = 1;
         }
-        // If same day, don't change streak
+        // Same day: no change
       } else {
-        // First entry
+        // First entry ever
         streak.current_streak = 1;
       }
 
@@ -146,8 +148,9 @@ class ScoringService {
         currentDate
       );
     } else {
-      // Reset current streak
-      await StreakModel.resetCurrent(familyId);
+      // Reset current streak but keep last_entry_date updated so next save
+      // can correctly measure the gap from today
+      await StreakModel.resetCurrent(familyId, currentDate);
       streak.current_streak = 0;
     }
 

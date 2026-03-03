@@ -2,6 +2,7 @@ const FamilyModel = require('../models/FamilyModel');
 const StreakModel = require('../models/StreakModel');
 const AchievementModel = require('../models/AchievementModel');
 const EnergyLogModel = require('../models/EnergyLogModel');
+const ScenarioModel = require('../models/ScenarioModel');
 
 class DashboardController {
   // Get leaderboard
@@ -89,6 +90,9 @@ class DashboardController {
       const allFamilies = await FamilyModel.getTopFamilies(100);
       const position = allFamilies.findIndex(f => f.id === familyId) + 1;
 
+      // Get scenario mastery
+      const scenarioStats = await ScenarioModel.getCompletionStats(familyId);
+
       res.status(200).json({
         family: {
           id: family.id,
@@ -101,7 +105,8 @@ class DashboardController {
         streak,
         recentAchievements,
         weeklyStats,
-        recentLogs
+        recentLogs,
+        scenarioStats
       });
     } catch (error) {
       next(error);

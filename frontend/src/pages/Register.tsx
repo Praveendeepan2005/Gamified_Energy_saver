@@ -11,7 +11,10 @@ const Register: React.FC = () => {
     password: '',
     confirmPassword: '',
     members: '1',
+    agreedToTerms: false,
   });
+
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -66,6 +69,11 @@ const Register: React.FC = () => {
       newErrors.confirmPassword = 'Please confirm your password';
     }
 
+    // Terms and Conditions
+    if (touched.agreedToTerms && !formData.agreedToTerms) {
+      newErrors.agreedToTerms = 'You must agree to the Terms and Conditions to register';
+    }
+
     setErrors(newErrors);
 
     // Check if all fields are filled and no errors exist
@@ -74,14 +82,18 @@ const Register: React.FC = () => {
       formData.email.trim() !== '' &&
       formData.password !== '' &&
       formData.confirmPassword !== '' &&
-      formData.members !== '';
+      formData.members !== '' &&
+      formData.agreedToTerms === true;
 
     setIsFormValid(requiredFieldsFilled && Object.keys(newErrors).length === 0);
   }, [formData, touched]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
   };
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -101,6 +113,7 @@ const Register: React.FC = () => {
         email: formData.email,
         password: formData.password,
         members: parseInt(formData.members),
+        agreedToTerms: formData.agreedToTerms,
       });
 
       setSuccessMsg('Registration successful! Redirecting...');
@@ -116,48 +129,116 @@ const Register: React.FC = () => {
     <div className="auth-page">
       <div className="auth-split-layout">
 
-        {/* LEFT PANE - BLUE/CYAN GRADIENT */}
+        {/* LEFT PANE - GREEN GRADIENT */}
         <div className="auth-split-left">
+
+          {/* ── Energy Particle Background ── */}
+          <div className="auth-particles">
+
+            {/* Floating lightning bolts */}
+            {[
+              { left: '8%', bottom: '-5%', size: 28, delay: '0s', dur: '7s' },
+              { left: '22%', bottom: '-5%', size: 18, delay: '1.5s', dur: '9s' },
+              { left: '40%', bottom: '-5%', size: 34, delay: '3s', dur: '6s' },
+              { left: '58%', bottom: '-5%', size: 20, delay: '0.8s', dur: '8s' },
+              { left: '72%', bottom: '-5%', size: 26, delay: '2.2s', dur: '7.5s' },
+              { left: '85%', bottom: '-5%', size: 16, delay: '4s', dur: '10s' },
+              { left: '14%', bottom: '-5%', size: 22, delay: '5s', dur: '8.5s' },
+              { left: '64%', bottom: '-5%', size: 30, delay: '1s', dur: '6.5s' },
+            ].map((b, i) => (
+              <div key={i} className="energy-bolt" style={{
+                left: b.left, bottom: b.bottom,
+                animationDelay: b.delay, animationDuration: b.dur
+              }}>
+                <svg width={b.size} height={b.size} viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
+                </svg>
+              </div>
+            ))}
+
+            {/* Pulsing energy rings */}
+            {[
+              { left: '15%', top: '30%', size: 60, delay: '0s', dur: '4s' },
+              { left: '70%', top: '20%', size: 80, delay: '1.5s', dur: '5s' },
+              { left: '45%', top: '65%', size: 50, delay: '3s', dur: '4.5s' },
+            ].map((r, i) => (
+              <div key={i} className="energy-ring" style={{
+                left: r.left, top: r.top,
+                width: r.size, height: r.size,
+                marginLeft: -r.size / 2, marginTop: -r.size / 2,
+                animationDelay: r.delay, animationDuration: r.dur
+              }} />
+            ))}
+
+            {/* Drifting orbs */}
+            {[
+              { left: '5%', top: '15%', size: 180, dur: '6s', delay: '0s' },
+              { left: '75%', top: '55%', size: 120, dur: '8s', delay: '2s' },
+              { left: '50%', top: '5%', size: 200, dur: '10s', delay: '1s' },
+              { left: '80%', top: '80%', size: 90, dur: '7s', delay: '3.5s' },
+            ].map((o, i) => (
+              <div key={i} className="energy-orb" style={{
+                left: o.left, top: o.top,
+                width: o.size, height: o.size,
+                animationDuration: o.dur, animationDelay: o.delay
+              }} />
+            ))}
+
+          </div>
+          {/* ── /Energy Particle Background ── */}
+
           <div className="auth-brand">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-            Jeevan tech
+            <div className="auth-brand-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div className="auth-brand-text">
+              <span className="brand-gamified">Gamified</span><span className="brand-energy"> Energy</span>
+            </div>
           </div>
 
           <div className="auth-left-content">
-            <h2>Smart Payroll Management</h2>
+            <h2>Smart Energy Management</h2>
             <p>
-              Streamline your HR operations, automate salary processing, and manage employee data efficiently with our comprehensive solution.
+              Streamline your family's daily energy conservation, automate tracking, and manage usage efficiency with our comprehensive gamified solution.
             </p>
 
             <div className="auth-features">
               <div className="auth-feature">
-                <span>①</span> Salary Automation
+                <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ width: 18, height: 18 }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></span> Usage Automation
               </div>
               <div className="auth-feature">
-                <span>👥</span> Employee Mgmt
+                <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ width: 18, height: 18 }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg></span> Family Mgmt
               </div>
               <div className="auth-feature">
-                <span>📊</span> Smart Reports
+                <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ width: 18, height: 18 }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg></span> Smart Reports
               </div>
               <div className="auth-feature">
-                <span>🛡️</span> Secure Data
+                <span><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" style={{ width: 18, height: 18 }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg></span> Secure Data
               </div>
             </div>
           </div>
 
-          <div className="left-footer">
-            © {new Date().getFullYear()} Jeevan Tech Digital Innovations. All Rights Reserved.
+          <div className="left-footer" style={{ marginTop: 'auto' }}>
+            © {new Date().getFullYear()} Gamified Energy. All Rights Reserved.
           </div>
         </div>
 
         {/* RIGHT PANE - WHITE WITH FLOATING CARD */}
         <div className="auth-split-right">
 
+          {/* BACK BUTTON */}
+          <Link to="/" className="auth-back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to Home
+          </Link>
+
           <div className="auth-header-top">
             <h1>Create Account</h1>
-            <p>Start your management journey today</p>
+            <p>Start your energy-saving journey today</p>
           </div>
 
           <div className="auth-card fade-in">
@@ -302,12 +383,37 @@ const Register: React.FC = () => {
                 {touched.confirmPassword && errors.confirmPassword && <span className="field-error">{errors.confirmPassword}</span>}
               </div>
 
+              <div className="terms-group">
+                <div className="checkbox-wrapper">
+                  <input
+                    type="checkbox"
+                    name="agreedToTerms"
+                    id="agreedToTerms"
+                    checked={formData.agreedToTerms}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    required
+                  />
+                  <div className="checkbox-custom"></div>
+                </div>
+                <label htmlFor="agreedToTerms" className="terms-label">
+                  I agree to the <button type="button" className="terms-link" onClick={() => setShowTermsModal(true)}>Terms and Conditions</button> and have read the Privacy Policy.
+                </label>
+              </div>
+              {touched.agreedToTerms && errors.agreedToTerms && <span className="field-error" style={{ marginTop: '-16px', marginBottom: '20px' }}>{errors.agreedToTerms}</span>}
+
               <button
                 type="submit"
                 className="btn btn-primary btn-full"
                 disabled={loading || !isFormValid}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
-                {loading ? 'Registering...' : 'Sign Up'}
+                {loading ? (
+                  <>
+                    <div className="spinner-small"></div>
+                    Registering...
+                  </>
+                ) : 'SIGN UP'}
               </button>
             </form>
 
@@ -319,6 +425,48 @@ const Register: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {showTermsModal && (
+        <div className="modal-overlay" onClick={() => setShowTermsModal(false)}>
+          <div className="modal-content" onClick={e => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Terms and Conditions</h2>
+              <button className="modal-close" onClick={() => setShowTermsModal(false)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+            <div className="modal-body">
+              <p>Welcome to Gamified Energy. By using our services, you agree to these terms.</p>
+
+              <h3>1. Use of Service</h3>
+              <p>You agree to use our service only for lawful purposes related to energy conservation tracking. You are responsible for all activity that occurs under your family account.</p>
+
+              <h3>2. Accuracy of Data</h3>
+              <p>You agree to provide accurate energy consumption data. The gamified elements and rewards are based on the integrity of the data you provide.</p>
+
+              <h3>3. Privacy</h3>
+              <p>Your use of the service is also governed by our Privacy Policy. We collect information about your energy usage to provide you with insights and to manage the gamified leaderboard.</p>
+
+              <h3>4. Accountability</h3>
+              <p>We reserve the right to suspend or terminate accounts that provide fraudulent data or violate these terms.</p>
+
+              <h3>5. Intellectual Property</h3>
+              <p>The service and its original content, features, and functionality are owned by Gamified Energy.</p>
+
+              <h3>6. Limitations</h3>
+              <p>In no event shall Gamified Energy be liable for any damages arising out of the use or inability to use our services.</p>
+            </div>
+            <div className="modal-footer">
+              <button className="btn-modal-close" onClick={() => setShowTermsModal(false)}>
+                I Understand
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
